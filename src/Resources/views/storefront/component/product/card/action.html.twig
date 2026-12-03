@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
+
+{# trackd.one: product number next to "product-name", so add_to_cart from listings uses the same ID as orders. #}
+{% block component_product_box_action_buy_meta %}
+    {{ parent() }}
+    {% if trackd is defined and trackd %}
+        <input type="hidden" name="trackd-product-number" value="{{ product.productNumber }}">
+    {% endif %}
+{% endblock %}

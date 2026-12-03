@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{#
+    trackd.one: tracking script + shop data in <head>, in the block Shopware provides for tracking scripts.
+    Never render-blocking (defer). Only when a valid Website ID is configured for this sales channel
+    (StorefrontSubscriber sets "trackd" otherwise not). trackd.data is JSON with HEX flags (no <, >, &, ', "
+    in clear text) and only ever used as the content of a type="application/json" element — hence |raw.
+    With "Load only after consent", trackd.script is null and trackd-shop.js loads t.js after consent.
+#}
+{% block layout_head_javascript_tracking %}
+    {{ parent() }}
+    {% if trackd is defined and trackd %}
+        {% if trackd.script %}
+            <script defer src="{{ trackd.script.src }}"{% for name, value in trackd.script.attrs %} {{ name }}="{{ value }}"{% endfor %}></script>
+        {% endif %}
+        <script type="application/json" id="trackd-shop-data">{{ trackd.data|raw }}</script>
+        <script defer src="{{ asset('bundles/trackdanalytics/trackd-shop.js', 'asset') }}"></script>
+    {% endif %}
+{% endblock %}

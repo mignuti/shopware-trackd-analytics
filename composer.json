@@ -1,0 +1,47 @@
+{
+  "name": "mignuti/shopware-trackd-analytics",
+  "description": "trackd.one for Shopware 6: cookieless, privacy-friendly analytics with revenue, order lines, shop funnel and payment status — EU-hosted.",
+  "version": "1.0.1",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "homepage": "https://trackd.one/docs/shopware/",
+  "authors": [
+    {
+      "name": "Mignuti Media",
+      "email": "media@mignuti.com",
+      "homepage": "https://trackd.one",
+      "role": "Manufacturer"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "shopware/core": "~6.6.0 || ~6.7.0",
+    "shopware/storefront": "~6.6.0 || ~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Mignuti\\TrackdAnalytics\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "Mignuti\\TrackdAnalytics\\TrackdAnalytics",
+    "plugin-icon": "src/Resources/config/plugin.png",
+    "copyright": "(c) 2026 Mignuti Media",
+    "label": {
+      "de-DE": "trackd.one – Datenschutzfreundliche Analyse",
+      "en-GB": "trackd.one – Privacy-friendly Analytics"
+    },
+    "description": {
+      "de-DE": "Cookielose Reichweitenmessung mit Umsatz, Bestellpositionen, Shop-Funnel und Zahlungsstatus – ohne Cookies, ohne Fingerprinting, in der EU gehostet.",
+      "en-GB": "Cookieless analytics with revenue, order lines, shop funnel and payment status — no cookies, no fingerprinting, hosted in the EU."
+    },
+    "manufacturerLink": {
+      "de-DE": "https://trackd.one",
+      "en-GB": "https://trackd.one/en/"
+    },
+    "supportLink": {
+      "de-DE": "https://trackd.one/docs/shopware/",
+      "en-GB": "https://trackd.one/en/docs/shopware/"
+    }
+  }
+}

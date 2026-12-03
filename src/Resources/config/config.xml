@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>Tracking</title>
+        <title lang="de-DE">Erfassung</title>
+
+        <input-field>
+            <name>websiteId</name>
+            <label>Website ID</label>
+            <label lang="de-DE">Website-ID</label>
+            <placeholder>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</placeholder>
+            <helpText>From the trackd.one dashboard → your website → Settings → Install. The website's domain there must match the domain of this sales channel. Without an ID nothing is added.</helpText>
+            <helpText lang="de-DE">Aus dem trackd.one-Dashboard → deine Website → Einstellungen → Installation. Die Domain der Website dort muss zur Domain dieses Verkaufskanals passen. Ohne ID wird nichts eingebunden.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>vitals</name>
+            <label>Web Vitals (load times of real visits)</label>
+            <label lang="de-DE">Web Vitals (Ladezeiten echter Besuche)</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>heatmap</name>
+            <label>Heatmaps (aggregated click positions)</label>
+            <label lang="de-DE">Heatmaps (zusammengefasste Klickpositionen)</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>consent</name>
+            <label>Load only after consent (cookie banner, group "Statistics")</label>
+            <label lang="de-DE">Erst nach Einwilligung laden (Cookie-Banner, Gruppe „Statistik“)</label>
+            <helpText>trackd.one sets no cookies and needs no consent in most cases. Switch this on if you still want to ask: trackd.one then appears in the cookie banner under "Statistics" and only measures after it was accepted.</helpText>
+            <helpText lang="de-DE">trackd.one setzt keine Cookies und braucht meist keine Einwilligung. Wenn du trotzdem fragen möchtest: trackd.one erscheint dann im Cookie-Banner unter „Statistik“ und misst erst nach Zustimmung.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Shop</title>
+        <title lang="de-DE">Shop</title>
+
+        <input-field type="bool">
+            <name>revenue</name>
+            <label>Report orders as revenue (total, currency, order number, order lines, payment status — no customer data)</label>
+            <label lang="de-DE">Bestellungen als Umsatz melden (Summe, Währung, Bestellnummer, Positionen, Zahlungsstatus – keine Kundendaten)</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>shopEvents</name>
+            <label>Shop funnel: product viewed, added to cart, checkout started</label>
+            <label lang="de-DE">Shop-Funnel: Produkt angesehen, in den Warenkorb, Checkout gestartet</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="textarea">
+            <name>ignoreEmails</name>
+            <label>Ignore test orders</label>
+            <label lang="de-DE">Testbestellungen ignorieren</label>
+            <placeholder>test@example.com
+@my-agency.com</placeholder>
+            <helpText>One e-mail address or @domain per line. Orders with one of these customer e-mail addresses are not reported. The comparison happens in your shop; e-mail addresses are never sent to trackd.one.</helpText>
+            <helpText lang="de-DE">Eine E-Mail-Adresse oder @Domain pro Zeile. Bestellungen mit einer dieser Kunden-E-Mail-Adressen werden nicht gemeldet. Der Vergleich passiert in deinem Shop; E-Mail-Adressen gehen nie an trackd.one.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Payment status sync</title>
+        <title lang="de-DE">Zahlungsstatus abgleichen</title>
+
+        <input-field type="password">
+            <name>apiKey</name>
+            <label>trackd.one API key (tp_…)</label>
+            <label lang="de-DE">trackd.one-API-Schlüssel (tp_…)</label>
+            <helpText>Optional. With an API key the shop tells trackd.one when an order is paid later (prepayment), cancelled or refunded, so revenue stays correct. Create the key under Account → API keys with "May change order status".</helpText>
+            <helpText lang="de-DE">Optional. Mit API-Schlüssel meldet der Shop an trackd.one, wenn eine Bestellung später bezahlt (Vorkasse), storniert oder erstattet wird – so bleibt der Umsatz korrekt. Den Schlüssel erstellst du unter Konto → API-Schlüssel mit „Darf Bestellstatus ändern“.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Advanced</title>
+        <title lang="de-DE">Erweitert</title>
+
+        <input-field>
+            <name>serverUrl</name>
+            <label>Server URL</label>
+            <label lang="de-DE">Server-URL</label>
+            <defaultValue>https://trackd.one</defaultValue>
+            <helpText>Leave as https://trackd.one unless you run your own trackd server (https:// only; http:// only for localhost).</helpText>
+            <helpText lang="de-DE">Nur ändern, wenn du einen eigenen trackd-Server betreibst (nur https://; http:// nur für localhost).</helpText>
+        </input-field>
+    </card>
+</config>
